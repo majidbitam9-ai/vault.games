@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b12">
+  <title>VAULT — شحن الألعاب</title>
+  <meta name="description" content="اشحن ألعابك المفضلة بأمان وسرعة مع فولت">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="VAULT الرئيسية">
+      <span class="brand-mark"><span>V</span></span>
+      <span class="brand-name">VAULT</span>
+    </a>
+    <nav class="nav-links" aria-label="التنقل الرئيسي">
+      <a class="active" href="#games" data-i18n="navGames">الألعاب</a>
+      <a href="#giftCards" data-i18n="navGiftCards">بطاقات الهدايا</a>
+      <a href="#how" data-i18n="navHow">طريقة الشحن</a>
+      <a href="#support" data-i18n="navSupport">الدعم</a>
+    </nav>
+    <div class="header-actions">
+      <button class="language-btn" id="languageButton" aria-label="تغيير اللغة">
+        <span class="language-code" data-en="AR" data-ar="EN">EN</span>
+      </button>
+      <button class="icon-btn" id="searchButton" aria-label="بحث">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+      </button>
+      <button class="account-btn" id="accountButton">
+        <span class="account-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"></circle><path d="M5.8 19c.8-3 3-4.5 6.2-4.5s5.4 1.5 6.2 4.5"></path></svg>
+        </span>
+        <span data-i18n="account">حسابي</span>
+      </button>
+      <button class="menu-btn" id="menuButton" aria-label="القائمة"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="live-dot"></span><span data-i18n="eyebrow">شحن مباشر وسريع</span></div>
+        <h1 data-i18n="heroTitle">جاهز للمستوى التالي؟</h1>
+        <p data-i18n="heroText">اشحن رصيدك في ثوانٍ واحصل على أقوى العروض لجميع ألعابك المفضلة.</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#games"><span data-i18n="start">ابدأ الشحن</span> <span>←</span></a>
+          <button class="text-btn" id="howButton"><span data-i18n="howButton">كيف يعمل؟</span> <span class="play-icon">▶</span></button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>+120K</strong><span data-i18n="happy">عميل سعيد</span></div>
+          <div><strong data-i18n="deliveryTime">2 دقيقة</strong><span data-i18n="delivery">متوسط التسليم</span></div>
+          <div><strong>4.9</strong><span data-i18n="rating">تقييم العملاء</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="games-section" id="games">
+      <div class="section-heading">
+        <div><span class="section-kicker" data-i18n="store">المتجر</span><h2 data-i18n="chooseGame">اختر لعبتك</h2></div>
+        <a href="#" class="view-all"><span data-i18n="viewAll">عرض الكل</span> <span>←</span></a>
+      </div>
+      <div class="filter-row" role="tablist" aria-label="تصنيف الألعاب">
+        <button class="filter active" data-filter="all" role="tab" data-i18n="all">الكل</button>
+        <button class="filter" data-filter="mobile" role="tab" data-i18n="mobile">الجوال</button>
+        <button class="filter" data-filter="pc" role="tab" data-i18n="pc">الحاسوب</button>
+        <button class="filter" data-filter="console" role="tab" data-i18n="console">الأجهزة</button>
+      </div>
+      <div class="game-grid" id="gameGrid">
+        <article class="game-card" data-category="mobile" data-game="PUBG Mobile">
+          <div class="game-art art-pubg"><img class="game-cover-image" src="public/assets/pubg-mobile.jpg" alt="العمل الفني الرسمي لـ PUBG Mobile" data-i18n-alt="pubgArtwork"><span class="tag">الأكثر طلبًا</span></div>
+          <div class="game-info"><div><h3>PUBG Mobile</h3><p data-i18n="pubgSub">UC للموبايل</p></div><button class="card-arrow" aria-label="شحن PUBG Mobile">←</button></div>
+        </article>
+        <article class="game-card" data-category="mobile" data-game="Free Fire">
+          <div class="game-art art-freefire"><img class="game-cover-image" src="public/assets/free-fire-play-store.png" alt="غلاف Free Fire الرسمي من متجر Google Play" data-i18n-alt="freeFireArtwork"></div>
+          <div class="game-info"><div><h3>Free Fire</h3><p data-i18n="freeFireSub">دايموند للموبايل</p></div><button class="card-arrow" aria-label="شحن Free Fire">←</button></div>
+        </article>
+        <article class="game-card" data-category="mobile" data-game="Mobile Legends: Bang Bang">
+          <div class="game-art art-mobile-legends"><img class="game-cover-image" src="public/assets/mobile-legends-play-store.png" alt="غلاف Mobile Legends: Bang Bang الرسمي من متجر Google Play" data-i18n-alt="mobileLegendsArtwork"></div>
+          <div class="game-info"><div><h3>Mobile Legends: Bang Bang</h3><p data-i18n="mobileLegendsSub">ماسات للموبايل</p></div><button class="card-arrow" aria-label="شحن Mobile Legends: Bang Bang">←</button></div>
+        </article>
+        <article class="game-card" data-category="mobile" data-game="Valorant">
+          <div class="game-art art-valorant"><img class="game-cover-image" src="public/assets/valorant-epic-store-cover.jpg" alt="غلاف VALORANT الرسمي من متجر Epic Games" data-i18n-alt="valorantArtwork"><span class="tag dark">الأكثر مبيعًا</span></div>
+          <div class="game-info"><div><h3>VALORANT</h3><p data-i18n="valorantSub">VP للموبايل والحاسوب</p></div><button class="card-arrow" aria-label="شحن VALORANT">←</button></div>
+        </article>
+        <article class="game-card" data-category="pc" data-game="League of Legends">
+          <div class="game-art art-lol"><img class="game-cover-logo" src="public/assets/league-official-logo.png" alt="الشعار الرسمي للعبة League of Legends" data-i18n-alt="lolArtwork"></div>
+          <div class="game-info"><div><h3>League of Legends</h3><p data-i18n="riotSub">نقاط Riot</p></div><button class="card-arrow" aria-label="شحن League of Legends">←</button></div>
+        </article>
+        <article class="game-card" data-category="console" data-game="PlayStation">
+          <div class="game-art art-playstation"><img class="game-cover-image" src="public/assets/playstation-store-gift-card.png" alt="بطاقة PlayStation Store الرقمية الرسمية" data-i18n-alt="psArtwork"></div>
+          <div class="game-info"><div><h3>PlayStation</h3><p data-i18n="psSub">بطاقات رقمية</p></div><button class="card-arrow" aria-label="شحن PlayStation">←</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="gift-section" id="giftCards">
+      <div class="section-heading">
+        <div><span class="section-kicker" data-i18n="giftCardsKicker">اختَر هديتك</span><h2 data-i18n="giftCardsTitle">بطاقات الهدايا</h2></div>
+        <span class="gift-count" data-i18n="giftCardsCount">6 علامات تجارية</span>
+      </div>
+      <p class="gift-region-note" data-i18n="giftRegionNote">تختلف صلاحية البطاقة حسب البلد والمنطقة. تأكد من توافقها مع بلد حسابك قبل الشراء.</p>
+      <div class="gift-grid">
+        <article class="gift-card">
+          <div class="gift-card-art gift-art-playstation"><img src="public/assets/playstation-store-gift-card.png" alt="بطاقة هدايا PlayStation Store الرسمية" data-i18n-alt="giftPlayStationAlt"></div>
+          <div class="gift-card-info"><h3>PlayStation Store</h3><span data-i18n="giftDigitalCode">رمز رقمي</span></div>
+        </article>
+        <article class="gift-card">
+          <div class="gift-card-art gift-art-steam"><img src="public/assets/steam-gift-card.png" alt="بطاقة Steam الرقمية الرسمية" data-i18n-alt="giftSteamAlt"></div>
+          <div class="gift-card-info"><h3>Steam</h3><span data-i18n="giftDigitalCode">رمز رقمي</span></div>
+        </article>
+        <article class="gift-card">
+          <div class="gift-card-art gift-art-xbox"><img src="public/assets/xbox-gift-card.jpg" alt="صورة منتج بطاقة هدايا Xbox الرسمية من متجر Microsoft" data-i18n-alt="giftXboxAlt"></div>
+          <div class="gift-card-info"><h3>Xbox</h3><span data-i18n="giftDigitalCode">رمز رقمي</span></div>
+        </article>
+        <article class="gift-card">
+          <div class="gift-card-art gift-art-google"><img src="public/assets/google-play-gift-card-product.jpg" alt="صورة بطاقة هدايا Google Play الرسمية" data-i18n-alt="giftGoogleAlt"></div>
+          <div class="gift-card-info"><h3>Google Play</h3><span data-i18n="giftDigitalCode">رمز رقمي</span></div>
+        </article>
+        <article class="gift-card">
+          <div class="gift-card-art gift-art-apple"><img src="public/assets/apple-gift-card.jpg" alt="بطاقات هدايا Apple الرسمية" data-i18n-alt="giftAppleAlt"></div>
+          <div class="gift-card-info"><h3>Apple</h3><span data-i18n="giftDigitalCode">رمز رقمي</span></div>
+        </article>
+        <article class="gift-card">
+          <div class="gift-card-art gift-art-nintendo"><img src="public/assets/nintendo-eshop-gift-cards.jpg" alt="بطاقات Nintendo eShop الرسمية" data-i18n-alt="giftNintendoAlt"></div>
+          <div class="gift-card-info"><h3>Nintendo eShop</h3><span data-i18n="giftDigitalCode">رمز رقمي</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="how-copy">
+        <span class="section-kicker" data-i18n="easyExperience">تجربة سهلة</span>
+        <h2><span data-i18n="receiveWithin">استلم شحنتك خلال</span> <em data-i18n="minutes">دقيقتين</em></h2>
+        <p data-i18n="howText">عملية شراء سريعة وآمنة، مصممة لتوصلك إلى اللعب بدون تعقيد.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="step-number">01</span><div class="step-icon">🎮</div><h3 data-i18n="step1Title">اختر اللعبة</h3><p data-i18n="step1Text">حدد اللعبة والباقة المناسبة لك</p></div>
+        <div class="step"><span class="step-number">02</span><div class="step-icon">⌨️</div><h3 data-i18n="step2Title">أدخل رقم اللاعب</h3><p data-i18n="step2Text">لا نطلب كلمة المرور</p></div>
+        <div class="step"><span class="step-number">03</span><div class="step-icon">✓</div><h3 data-i18n="step3Title">ادفع واستلم</h3><p data-i18n="step3Text">تسليم مباشر وآني بعد الدفع</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="support">
+    <a class="brand footer-brand" href="#"><span class="brand-mark"><span>V</span></span><span class="brand-name">VAULT</span></a>
+    <p data-i18n="footerText">متجرك الآمن لشحن الألعاب والباقات الرقمية.</p>
+    <div class="footer-links"><a href="#" data-i18n="terms">الشروط</a><a href="#" data-i18n="privacy">الخصوصية</a><a href="#" data-i18n="contact">تواصل معنا</a></div>
+  </footer>
+
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <button class="close-search" id="closeSearch" aria-label="إغلاق">×</button>
+    <input id="searchInput" type="search" placeholder="ابحث عن لعبتك..." aria-label="ابحث عن لعبتك" data-i18n-placeholder="searchPlaceholder">
+  </div>
+  <div class="modal-backdrop" id="checkoutModal" aria-hidden="true">
+    <div class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="إغلاق">×</button>
+      <div class="modal-head"><span class="section-kicker" data-i18n="safeFast">شحن سريع وآمن</span><h2 id="modalTitle" data-i18n="choosePackage">اختر الباقة</h2></div>
+      <p class="checkout-notice" data-i18n="checkoutNotice">الدفع غير متاح حاليًا، ولم يتم ربط بوابة دفع.</p>
+      <label class="field-label" for="playerId" data-i18n="playerId">معرّف اللاعب</label>
+      <input class="player-input" id="playerId" placeholder="مثال: 123456789" data-i18n-placeholder="playerPlaceholder">
+      <div class="package-grid">
+        <button class="package" data-price="12"><strong>60</strong><span>ر.س 12</span></button>
+        <button class="package selected" data-price="38"><strong>325</strong><span>ر.س 38</span></button>
+        <button class="package" data-price="72"><strong>660</strong><span>ر.س 72</span></button>
+      </div>
+      <button class="checkout-btn" id="checkoutButton"><span data-i18n="checkout">المتابعة للدفع</span> <span>— ر.س 38</span></button>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite">الدفع غير متاح حاليًا، ولم يتم ربط بوابة دفع.</div>
+  <script src="js.js"></script>
+  <script src="motion.js"></script>
+</body>
+</html>
