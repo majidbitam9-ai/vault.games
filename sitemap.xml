@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://your-domain.example/</loc></url>
+  <url><loc>https://your-domain.example/game.html?game=pubg-mobile</loc></url>
+  <url><loc>https://your-domain.example/game.html?game=free-fire</loc></url>
+  <url><loc>https://your-domain.example/game.html?game=mobile-legends</loc></url>
+  <url><loc>https://your-domain.example/game.html?game=valorant</loc></url>
+  <url><loc>https://your-domain.example/game.html?game=league-of-legends</loc></url>
+  <url><loc>https://your-domain.example/game.html?game=fortnite</loc></url>
+  <url><loc>https://your-domain.example/game.html?game=gift-playstation</loc></url>
+  <url><loc>https://your-domain.example/game.html?game=gift-steam</loc></url>
+  <url><loc>https://your-domain.example/game.html?game=gift-xbox</loc></url>
+  <url><loc>https://your-domain.example/game.html?game=gift-google-play</loc></url>
+  <url><loc>https://your-domain.example/game.html?game=gift-apple</loc></url>
+  <url><loc>https://your-domain.example/game.html?game=gift-nintendo</loc></url>
+</urlset>
