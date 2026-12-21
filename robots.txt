@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://majidbitam9-ai.github.io/vault.games/sitemap.xml
