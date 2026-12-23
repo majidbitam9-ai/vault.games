@@ -81,7 +81,10 @@ $('f').onsubmit = e => {
 };
 
 $('signup').onclick = () => {
-  if (!$('f').reportValidity()) return;
+  if (!$('f').reportValidity()) {
+  say('تأكد من صحة البريد الإلكتروني وأن كلمة المرور تحتوي على 8 أحرف على الأقل.');
+  return;
+}
   if (!creds().email) return say('اكتب بريدك الإلكتروني.');
   run(() => db.auth.signUp({ ...creds(), options: { emailRedirectTo: here } }),
       () => say('تحقق من بريدك لتأكيد الحساب.'));
