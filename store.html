@@ -63,20 +63,6 @@
     </section>
   </main>
 
-  <script src="js.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script>
-(async () => {
-  const db = supabase.createClient(
-    'https://iruioquwdggaptcblddm.supabase.co',
-    'sb_publishable_j9DI9l0rN0NRGlEvdT9aoA_CWCvmnnb'
-  );
-
-  const { data, error } = await db.auth.getUser();
-
-  if (error || !data.user) {
-    window.location.replace('index.html');
-  }
-})();
-</script>
+  <script src="js.js"></script>
 </body>
 </html>
