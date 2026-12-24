@@ -77,7 +77,7 @@ $('f').onsubmit = e => {
   if (recovering) {
     run(() => db.auth.updateUser({ password: $('password').value }), () => { say('تم تغيير كلمة المرور.'); setTimeout(() => location.href = 'index.html', 1500); });
   } else if (!creds().email) say('اكتب بريدك الإلكتروني.');
-  else run(() => db.auth.signInWithPassword(creds()), () => location.href = 'store.html');
+  else run(() => db.auth.signInWithPassword(creds()), () => location.href = 'index.html');
 };
 
 $('signup').onclick = () => {
