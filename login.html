@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسجيل الدخول | VAULT Games</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#090b12;color:#f4f5fb;font-family:Cairo,sans-serif}
+form{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px;padding:32px;background:#121522;border:1px solid #262b40;border-radius:16px}
+.logo{font-size:22px;font-weight:800;letter-spacing:3px;color:#b4a6ff;text-decoration:none}
+h1{margin:0;font-size:28px}
+input,button{height:48px;border-radius:10px;font:16px Cairo,sans-serif}
+input{padding:0 14px;border:1px solid #3a4060;background:#0c0f1a;color:#fff}
+button{border:0;background:#5b3df5;color:#fff;font-weight:600;cursor:pointer}
+button.alt{background:transparent;border:1px solid #3a4060}
+button.link{background:none;color:#b4a6ff;font-size:14px}
+button:disabled{opacity:.6}
+#msg{margin:0;min-height:24px;color:#ffd37a}
+.social{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:1px solid #747775}
+.social img{max-width:100%}
+.apple{padding:0;overflow:hidden}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<form id="f">
+  <a class="logo" href="index.html">VAULT</a>
+  <h1 id="title">تسجيل الدخول</h1>
+  <button type="button" class="social auth" data-provider="google">
+    <img src="https://developers.google.com/identity/images/g-logo.png" alt="" width="20" height="20" onerror="this.remove()">
+    <span>المتابعة باستخدام Google</span>
+  </button>
+  <button type="button" class="social apple auth" data-provider="apple" aria-label="المتابعة باستخدام Apple">
+    <img src="https://appleid.cdn-apple.com/appleid/button?type=continue&color=white&border=false&height=46&width=354&scale=2&locale=ar_SA" alt="المتابعة باستخدام Apple" height="46" onerror="this.replaceWith('المتابعة باستخدام Apple')">
+  </button>
+  <label for="email" class="auth">البريد الإلكتروني</label>
+  <input id="email" class="auth" type="email" dir="ltr" autocomplete="email">
+  <label for="password">كلمة المرور</label>
+  <input id="password" type="password" dir="ltr" minlength="8" autocomplete="current-password" required>
+  <button type="submit" id="main">دخول</button>
+  <button type="button" id="signup" class="alt auth">إنشاء حساب جديد</button>
+  <button type="button" id="forgot" class="link auth">نسيت كلمة المرور؟</button>
+  <button type="button" id="logout" class="alt" hidden>تسجيل الخروج</button>
+  <p id="msg" role="status"></p>
+</form>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ضع قيم مشروعك من Supabase > Project Settings > API
+const SUPABASE_URL = 'https://iruioquwdggaptcblddm.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_j9DI9l0rN0NRGlEvdT9aoA_CWCvmnnb';   // المفتاح العام فقط، لا تضع service_role أبداً
+
+const $ = id => document.getElementById(id);
+const say = t => $('msg').textContent = t;
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const here = location.origin + location.pathname;
+let recovering = false;
+
+async function run(action, done) {
+  const buttons = document.querySelectorAll('button');
+  buttons.forEach(b => b.disabled = true);
+  say('لحظة...');
+  try {
+    const { data, error } = await action();
+    if (error) say('تعذّر تنفيذ العملية: ' + error.message);
+    else done(data);
+  } catch { say('تعذّر الاتصال بالخادم.'); }
+  buttons.forEach(b => b.disabled = false);
+}
+
+const creds = () => ({ email: $('email').value.trim(), password: $('password').value });
+
+$('f').onsubmit = e => {
+  e.preventDefault();
+  if (recovering) {
+    run(() => db.auth.updateUser({ password: $('password').value }), () => { say('تم تغيير كلمة المرور.'); setTimeout(() => location.href = 'index.html', 1500); });
+  } else if (!creds().email) say('اكتب بريدك الإلكتروني.');
+  else run(() => db.auth.signInWithPassword(creds()), () => location.href = 'store.html');
+};
+
+$('signup').onclick = () => {
+  if (!$('f').reportValidity()) {
+  say('تأكد من صحة البريد الإلكتروني وأن كلمة المرور تحتوي على 8 أحرف على الأقل.');
+  return;
+}
+  if (!creds().email) return say('اكتب بريدك الإلكتروني.');
+  run(() => db.auth.signUp({ ...creds(), options: { emailRedirectTo: here } }),
+      () => say('تحقق من بريدك لتأكيد الحساب.'));
+};
+
+$('forgot').onclick = () => {
+  if (!creds().email) return say('اكتب بريدك أولاً.');
+  run(() => db.auth.resetPasswordForEmail(creds().email, { redirectTo: here }),
+      () => say('إن كان البريد مسجلاً فستصلك رسالة.'));
+};
+
+document.querySelectorAll('[data-provider]').forEach(b => b.onclick = () =>
+  run(() => db.auth.signInWithOAuth({ provider: b.dataset.provider, options: { redirectTo: here } }),
+      () => say('جارٍ التحويل...')));
+
+$('logout').onclick = () => run(() => db.auth.signOut(), () => location.reload());
+
+db.auth.onAuthStateChange((event, session) => {
+  if (event === 'PASSWORD_RECOVERY') {
+    recovering = true;
+    document.querySelectorAll('.auth').forEach(el => el.hidden = true);
+    $('logout').hidden = true;
+    $('title').textContent = 'كلمة مرور جديدة';
+    $('main').textContent = 'حفظ';
+    $('password').autocomplete = 'new-password';
+  }
+  if (session && !recovering) { $('logout').hidden = false; say('أنت مسجّل الدخول: ' + session.user.email); }
+});
+</script>
+</body>
+</html>
